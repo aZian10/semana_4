@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini app con API</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <h1>Lista de tareas con API</h1>
+    <p>Agrega, edita, elimina y sincroniza tareas con una API pública.</p>
+
+    <form id="formularioTarea">
+      <input id="nombreInput" type="text" placeholder="Nombre de la tarea">
+      <input id="descripcionInput" type="text" placeholder="Descripción">
+      <button type="submit">Agregar</button>
+    </form>
+
+    <button id="sincronizarBtn">Sincronizar con API</button>
+    <p id="mensaje"></p>
+
+    <ul id="listaTareas"></ul>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

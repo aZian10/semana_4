@@ -1,0 +1,7 @@
+{
+  "name": "mini-app-dom-api",
+  "version": "1.0.0",
+  "description": "Mini app con DOM, Local Storage y Fetch API.",
+  "type": "module",
+  "license": "MIT"
+}
