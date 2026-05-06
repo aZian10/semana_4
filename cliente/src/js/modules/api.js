@@ -1,5 +1,6 @@
 const apiUrl = "https://jsonplaceholder.typicode.com/todos";
 
+// Revisa si la respuesta de la API salió bien.
 async function manejarRespuesta(respuesta) {
   if (!respuesta.ok) {
     throw new Error("Error en la API");
@@ -12,6 +13,7 @@ async function manejarRespuesta(respuesta) {
   return respuesta.json();
 }
 
+// Pide algunas tareas de ejemplo a la API.
 export async function obtenerTareasDesdeApi() {
   try {
     const respuesta = await fetch(`${apiUrl}?_limit=5`);
@@ -22,6 +24,7 @@ export async function obtenerTareasDesdeApi() {
   }
 }
 
+// Envía una tarea nueva a la API.
 export async function crearTareaEnApi(tarea) {
   try {
     const respuesta = await fetch(apiUrl, {
@@ -42,6 +45,7 @@ export async function crearTareaEnApi(tarea) {
   }
 }
 
+// Actualiza una tarea que ya fue enviada a la API.
 export async function actualizarTareaEnApi(tarea) {
   if (!tarea.apiId) {
     return null;
@@ -67,6 +71,7 @@ export async function actualizarTareaEnApi(tarea) {
   }
 }
 
+// Borra una tarea de la API cuando tiene id de API.
 export async function eliminarTareaEnApi(tarea) {
   if (!tarea.apiId) {
     return null;

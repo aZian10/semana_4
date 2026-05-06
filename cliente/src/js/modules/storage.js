@@ -1,5 +1,6 @@
 const storageKey = "tareas";
 
+// Lee las tareas guardadas en el navegador.
 export function cargarDesdeLocalStorage() {
   const datosGuardados = localStorage.getItem(storageKey);
 
@@ -15,6 +16,7 @@ export function cargarDesdeLocalStorage() {
   }
 }
 
+// Guarda las tareas para que no se pierdan al recargar.
 export function guardarEnLocalStorage(tareas) {
   localStorage.setItem(storageKey, JSON.stringify(tareas));
   console.log("Local Storage actualizado:", tareas);

@@ -1,3 +1,4 @@
+// Busca una sola vez los elementos que usamos del HTML.
 export function obtenerElementos() {
   return {
     formularioTarea: document.getElementById("formularioTarea"),
@@ -9,12 +10,14 @@ export function obtenerElementos() {
   };
 }
 
+// Muestra mensajes verdes o rojos según el resultado.
 export function mostrarMensaje(elementoMensaje, texto, esError = false) {
   elementoMensaje.textContent = texto;
   elementoMensaje.style.color = esError ? "#dc2626" : "#16a34a";
   console.log(texto);
 }
 
+// Crea el HTML de una tarea con sus botones.
 function crearElementoTarea(tarea, editarTarea, eliminarTarea) {
   const li = document.createElement("li");
   const contenido = document.createElement("span");
@@ -46,6 +49,7 @@ function crearElementoTarea(tarea, editarTarea, eliminarTarea) {
   return li;
 }
 
+// Limpia la lista y vuelve a mostrar todas las tareas.
 export function renderizarTareas(listaTareas, tareas, editarTarea, eliminarTarea) {
   listaTareas.textContent = "";
 

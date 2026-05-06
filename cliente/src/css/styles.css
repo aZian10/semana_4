@@ -1,3 +1,4 @@
+/* Estilos generales de la página. */
 body {
   font-family: Arial, sans-serif;
   max-width: 720px;
@@ -7,6 +8,7 @@ body {
   color: #222;
 }
 
+/* Caja principal donde está la app. */
 main {
   background: white;
   padding: 24px;
@@ -14,18 +16,21 @@ main {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* Ordena los campos del formulario. */
 form {
   display: grid;
   gap: 10px;
   margin: 18px 0;
 }
 
+/* Estilo básico para escribir tareas. */
 input {
   padding: 10px;
   border: 1px solid #bbb;
   border-radius: 6px;
 }
 
+/* Botones principales de la app. */
 button {
   padding: 10px 14px;
   border: none;
@@ -35,11 +40,13 @@ button {
   cursor: pointer;
 }
 
+/* Lista sin puntos para que se vea más limpia. */
 ul {
   padding: 0;
   list-style: none;
 }
 
+/* Cada tarea aparece como una fila. */
 li {
   display: flex;
   justify-content: space-between;
@@ -51,20 +58,24 @@ li {
   border-radius: 6px;
 }
 
+/* Agrupa los botones de editar y eliminar. */
 .acciones {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
+/* Color del botón para editar. */
 .editar {
   background: #16a34a;
 }
 
+/* Color del botón para eliminar. */
 .eliminar {
   background: #dc2626;
 }
 
+/* Reserva espacio para los mensajes. */
 #mensaje {
   min-height: 22px;
   font-weight: bold;

@@ -14,6 +14,7 @@ import {
   guardarEnLocalStorage
 } from "./modules/storage.js";
 
+// Tomamos los elementos del HTML y cargamos las tareas guardadas.
 const elementos = obtenerElementos();
 let tareas = cargarDesdeLocalStorage();
 
@@ -21,10 +22,12 @@ console.log("Formulario:", elementos.formularioTarea);
 console.log("Lista:", elementos.listaTareas);
 console.log("Boton sincronizar:", elementos.sincronizarBtn);
 
+// Vuelve a pintar la lista cada vez que cambian las tareas.
 function actualizarPantalla() {
   renderizarTareas(elementos.listaTareas, tareas, editarTarea, eliminarTarea);
 }
 
+// Agrega una tarea nueva desde el formulario.
 async function agregarTarea(evento) {
   evento.preventDefault();
 
@@ -36,6 +39,7 @@ async function agregarTarea(evento) {
     return;
   }
 
+  // Evita guardar dos tareas con el mismo nombre.
   const nombresRepetidos = new Set(tareas.map(function (tarea) {
     return tarea.nombre.toLowerCase();
   }));
@@ -52,6 +56,7 @@ async function agregarTarea(evento) {
     apiId: null
   };
 
+  // Primero se guarda en local para que aparezca rápido en pantalla.
   tareas.push(nuevaTarea);
   guardarEnLocalStorage(tareas);
   actualizarPantalla();
@@ -63,6 +68,7 @@ async function agregarTarea(evento) {
 
   const respuestaApi = await crearTareaEnApi(nuevaTarea);
 
+  // Si la API responde bien, guardamos su id para editar o eliminar después.
   if (respuestaApi) {
     nuevaTarea.apiId = respuestaApi.id;
     guardarEnLocalStorage(tareas);
@@ -71,6 +77,7 @@ async function agregarTarea(evento) {
   }
 }
 
+// Edita una tarea usando ventanas simples de prompt.
 async function editarTarea(id) {
   const tarea = tareas.find(function (item) {
     return item.id === id;
@@ -101,6 +108,7 @@ async function editarTarea(id) {
   console.log("PUT:", respuestaApi);
 }
 
+// Elimina la tarea de la pantalla, del arreglo y de la API si existe allí.
 async function eliminarTarea(id, li) {
   const tarea = tareas.find(function (item) {
     return item.id === id;
@@ -120,6 +128,7 @@ async function eliminarTarea(id, li) {
   console.log("DELETE:", respuestaApi);
 }
 
+// Trae tareas de ejemplo desde la API y las guarda en el navegador.
 async function sincronizarConApi() {
   const datosApi = await obtenerTareasDesdeApi();
 
@@ -143,8 +152,10 @@ async function sincronizarConApi() {
   console.log("GET:", datosApi);
 }
 
+// Eventos principales de la app.
 elementos.formularioTarea.addEventListener("submit", agregarTarea);
 elementos.sincronizarBtn.addEventListener("click", sincronizarConApi);
 
+// Al abrir la página, muestra lo que ya estaba guardado.
 actualizarPantalla();
 console.log("Tareas cargadas:", tareas.length);
